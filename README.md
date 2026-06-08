@@ -11,6 +11,76 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## Quick Start
+
+- **Prerequisites:** Python 3.10 or newer, `git`.
+- **Create and activate a virtual environment:**
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Linux / macOS
+# On Windows (PowerShell): .\.venv\Scripts\Activate.ps1
+```
+
+- **Install dependencies:**
+
+```bash
+pip install -r requirements.txt
+```
+
+- **Run the application (Development):**
+
+```bash
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+- **Open the API docs:** visit `http://localhost:8000/docs` in your browser.
+
+- **Run the test suite:**
+
+```bash
+pytest -q
+```
+
+- **Files to check:** the app entry point is [main.py](main.py#L1-L120) and tests are in [test_main.py](test_main.py#L1-L40).
+
+If you are running inside Codespaces or the provided devcontainer, the forwarded port for `8000` will expose the running app in the browser.
+
+## Before Commit
+
+Antes de abrir um Pull Request ou fazer um commit importante, execute estas verificações rápidas locais para garantir qualidade e evitar quebras na CI:
+
+- **Ativar o ambiente virtual** (se ainda não estiver ativo):
+
+```bash
+source .venv/bin/activate
+```
+
+- **Rodar a suíte de testes:**
+
+```bash
+python -m pytest -q
+```
+
+- **Verificar a API localmente (opcional):** subir o servidor e abrir `/docs` para confirmar endpoints:
+
+```bash
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
+# depois abra http://127.0.0.1:8000/docs
+```
+
+- **Atualizar OpenAPI (se você alterou rotas):** ao importar `main.py` o arquivo `./.well-known/openapi.json` é gerado automaticamente; confirme a presença do arquivo ou abra `/docs` para forçar a geração.
+
+- **Estágio e commit:**
+
+```bash
+git add -A
+git commit -m "Descreva resumidamente a mudança"
+git push origin <sua-branch>
+```
+
+Se você usa ferramentas adicionais (formatador `black`, linters, hooks), execute-as antes de commitar.
+
 ## 💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 
